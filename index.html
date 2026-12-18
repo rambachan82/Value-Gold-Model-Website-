@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALUE GOLD – Real-Time Gold Price Analysis & Smart Buying Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="VALUE GOLD Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15.5L6.5 8.5H17.5L20 15.5H4Z" fill="#241A00" stroke="#241A00" stroke-width="1.375" stroke-linejoin="round" />
+            <path d="M8.5 11.5H15.5" stroke="#F5D76E" stroke-width="1.375" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">VALUE GOLD</span>
+          <span class="brand-sub">Real-Time Gold Intelligence</span>
+        </div>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#live-prices" class="nav-link">Live Prices</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#price-history" class="nav-link">Price History</a>
+        <a href="#ai-insights" class="nav-link">AI Insights</a>
+        <a href="#alerts" class="nav-link">Alerts</a>
+        <a href="#faqs" class="nav-link">FAQs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#calculator" class="btn-primary btn-sm">Calculate</a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNav">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#live-prices" class="mobile-nav-link">Live Prices</a>
+      <a href="#calculator" class="mobile-nav-link">Calculator</a>
+      <a href="#price-history" class="mobile-nav-link">Price History</a>
+      <a href="#ai-insights" class="mobile-nav-link">AI Insights</a>
+      <a href="#alerts" class="mobile-nav-link">Alerts</a>
+      <a href="#faqs" class="mobile-nav-link">FAQs</a>
+      <a href="#inquiry" class="mobile-nav-link">Contact & Reviews</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Live API Status Banner -->
+    <div class="api-banner" id="apiStatusBanner" role="status" aria-live="polite" hidden>
+      <div class="container api-banner-inner">
+        <span class="material-symbols-outlined">warning</span>
+        <span id="apiStatusMessage">Live gold market data is currently unavailable.</span>
+        <button type="button" class="btn-secondary btn-xs" id="retryApiBtn">Retry Feed</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="badge-status">
+              <span class="status-dot" id="heroStatusDot"></span>
+              <span id="heroStatusText">LIVE MARKET INTELLIGENCE</span>
+            </div>
+
+            <h1 class="hero-title">Track Live Gold Prices &amp; Buy Smarter.</h1>
+
+            <p class="hero-subtitle">
+              Real-time international XAU/USD spot tracking, instant USD to INR conversion, GST-inclusive valuation, and data-driven buying insights for Indian gold buyers.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#calculator" class="btn-primary">
+                <span>Calculate Gold Value</span>
+                <span class="material-symbols-outlined icon-16">arrow_forward</span>
+              </a>
+              <a href="#alerts" class="btn-secondary">
+                <span>Set Price Alert</span>
+              </a>
+            </div>
+
+            <div class="trust-indicators">
+              <div class="trust-item">
+                <span class="material-symbols-outlined trust-icon">verified</span>
+                <span>Live XAU/USD Feed</span>
+              </div>
+              <div class="trust-item">
+                <span class="material-symbols-outlined trust-icon">currency_rupee</span>
+                <span>Accurate INR + GST</span>
+              </div>
+              <div class="trust-item">
+                <span class="material-symbols-outlined trust-icon">insights</span>
+                <span>Smart Market Signals</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-visual-card">
+              <img
+                src="assets/images/bullion-hero.jpg"
+                alt="24K minted gold bullion bars and sovereign coins with warm gold lighting"
+                class="hero-bullion-img"
+                onerror="this.classList.add('img-fallback')"
+              />
+              <div class="hero-visual-gradient" aria-hidden="true"></div>
+
+              <div class="glass-market-card">
+                <div class="glass-card-top">
+                  <div class="glass-price-block">
+                    <div class="glass-ticker-row">
+                      <span class="mono-gold">XAU/INR</span>
+                      <span class="tag-pill">24K · 99.9%</span>
+                    </div>
+                    <p class="glass-price-value">
+                      <span id="heroLivePrice">—</span>
+                      <span class="glass-price-unit">/g</span>
+                    </p>
+                  </div>
+                  <div class="glass-badges">
+                    <span class="badge-pill badge-success" id="heroChangeBadge" hidden>
+                      <span class="material-symbols-outlined icon-12" id="heroChangeIcon">trending_up</span>
+                      <span id="heroChangeText">—</span>
+                    </span>
+                    <span class="badge-pill badge-neutral" id="heroFeedStateBadge">
+                      <span id="heroFeedStateText">Loading…</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="hero-sparkline-wrap">
+                  <canvas id="heroSparklineCanvas" height="64" aria-label="Gold price sparkline"></canvas>
+                </div>
+
+                <div class="glass-card-footer">
+                  <span id="heroSourceLabel">Source: Connecting…</span>
+                  <span class="mono-muted" id="heroLastUpdated">--:--:--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Market Status Strip -->
+        <div class="market-strip">
+          <div class="strip-item strip-divider">
+            <span class="strip-label">INTERNATIONAL SPOT (XAU/USD)</span>
+            <p class="strip-value">
+              <span id="stripXauUsd">—</span>
+              <span class="strip-delta" id="stripXauDelta"></span>
+            </p>
+          </div>
+          <div class="strip-item strip-divider">
+            <span class="strip-label">USD / INR EXCHANGE RATE</span>
+            <p class="strip-value">
+              <span id="stripUsdInr">—</span>
+            </p>
+          </div>
+          <div class="strip-item strip-divider">
+            <span class="strip-label">EST. 24K GOLD (10G INR)</span>
+            <p class="strip-value">
+              <span class="text-gold-light" id="stripInr10g">—</span>
+              <span class="strip-unit">/10g</span>
+            </p>
+          </div>
+          <div class="strip-item strip-clock">
+            <span class="material-symbols-outlined trust-icon">schedule</span>
+            <div class="clock-text">
+              <span class="strip-label" id="clockDate">LOADING DATE…</span>
+              <span class="mono-white" id="clockTime">--:--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Live Gold Price Dashboard -->
+    <section class="section-surface" id="live-prices">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <h2 class="section-title">Live Gold Price Dashboard</h2>
+            <p class="section-subtitle">Real-time international bullion spot prices converted into Indian Rupees with transparent tax estimation.</p>
+          </div>
+          <div class="live-pill">
+            <span class="status-dot"></span>
+            <span class="mono-muted" id="dashboardUpdatedAt">Waiting for live feed…</span>
+          </div>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="metric-card">
+            <header class="card-header">
+              <div>
+                <span class="card-ticker">XAU / USD</span>
+                <h3 class="card-title">International Gold Spot Price</h3>
+              </div>
+              <span class="material-symbols-outlined card-icon">public</span>
+            </header>
+            <div class="card-body">
+              <div class="card-price" id="dashXauUsd">—</div>
+              <div class="card-badge-row">
+                <span class="badge-pill badge-neutral" id="dashXauBadge">Per Troy Ounce (31.1035g)</span>
+              </div>
+            </div>
+            <footer class="card-footer">
+              <span id="dashXauSource">Provider: —</span>
+              <span class="mono-muted" id="dashXauTime">--:--</span>
+            </footer>
+          </article>
+
+          <article class="metric-card">
+            <header class="card-header">
+              <div>
+                <span class="card-ticker">USD / INR</span>
+                <h3 class="card-title">USD to INR Exchange Rate</h3>
+              </div>
+              <span class="material-symbols-outlined card-icon">currency_exchange</span>
+            </header>
+            <div class="card-body">
+              <div class="card-price" id="dashUsdInr">—</div>
+              <div class="card-badge-row">
+                <span class="badge-pill badge-neutral" id="dashFxBadge">Live FX Reference</span>
+              </div>
+            </div>
+            <footer class="card-footer">
+              <span id="dashFxSource">Provider: —</span>
+              <span class="mono-muted" id="dashFxTime">--:--</span>
+            </footer>
+          </article>
+
+          <article class="metric-card metric-card-featured">
+            <header class="card-header">
+              <div>
+                <span class="card-ticker text-gold-light">INR · 24K (99.9%)</span>
+                <h3 class="card-title">Indian 24K Gold Price</h3>
+              </div>
+              <span class="material-symbols-outlined card-icon text-gold-light">workspace_premium</span>
+            </header>
+            <div class="card-body">
+              <div class="card-price text-gold-light" id="dashInr24k">—</div>
+              <div class="card-badge-row">
+                <span class="badge-pill badge-success" id="dashInr24kSub">Per Gram (Estimated Spot)</span>
+              </div>
+            </div>
+            <footer class="card-footer">
+              <span>22K Est. /g</span>
+              <span class="mono-gold-light" id="dashInr22k">—</span>
+            </footer>
+          </article>
+
+          <article class="metric-card">
+            <header class="card-header">
+              <div>
+                <span class="card-ticker">TAX SUMMARY</span>
+                <h3 class="card-title">1g 24K GST Estimator</h3>
+              </div>
+              <span class="material-symbols-outlined card-icon">receipt_long</span>
+            </header>
+            <div class="card-body gst-rows">
+              <div class="gst-row">
+                <span class="text-muted">Base Rate (1g)</span>
+                <span class="text-strong" id="dashGstBase">—</span>
+              </div>
+              <div class="gst-row">
+                <span class="text-muted">GST Rate</span>
+                <span class="text-strong">3%</span>
+              </div>
+              <div class="gst-row">
+                <span class="text-muted">GST Amount</span>
+                <span class="text-gold-light-strong" id="dashGstTax">—</span>
+              </div>
+            </div>
+            <footer class="card-footer">
+              <span class="label-sm">EST. TOTAL</span>
+              <span class="price-md text-gold-light" id="dashGstTotal">—</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Gold Price Calculator -->
+    <section class="section-dark" id="calculator">
+      <div class="container">
+        <div class="section-heading-group">
+          <h2 class="section-title">Calculate Your Gold Price Instantly.</h2>
+          <p class="section-subtitle">Know the estimated cost of your gold before making a purchase.</p>
+        </div>
+
+        <div class="calculator-grid">
+          <div class="panel-card">
+            <div class="input-row-2">
+              <label class="field-group">
+                <span class="field-label">International Gold Spot Price ($/oz)</span>
+                <div class="input-with-icon">
+                  <span class="material-symbols-outlined input-icon">attach_money</span>
+                  <input type="number" id="calcSpotUsd" step="0.01" min="0" placeholder="Waiting for live rate or enter value" />
+                </div>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">USD to INR Exchange Rate (₹)</span>
+                <div class="input-with-icon">
+                  <span class="material-symbols-outlined input-icon">currency_rupee</span>
+                  <input type="number" id="calcUsdInr" step="0.01" min="0" placeholder="Waiting for live rate or enter value" />
+                </div>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Gold Quantity</span>
+              <div class="chip-group" id="qtyChipGroup" role="group" aria-label="Gold quantity options">
+                <button type="button" class="chip-btn" data-qty="1">1 gram</button>
+                <button type="button" class="chip-btn" data-qty="8">8 grams</button>
+                <button type="button" class="chip-btn active" data-qty="10">10 grams</button>
+                <button type="button" class="chip-btn" data-qty="100">100 grams</button>
+                <button type="button" class="chip-btn" data-qty="custom">Custom Quantity</button>
+              </div>
+              <div class="custom-qty-wrap" id="customQtyWrap" hidden>
+                <input type="number" id="calcCustomQty" step="0.01" min="0.01" value="5" placeholder="Enter grams (e.g. 25)" />
+              </div>
+            </div>
+
+            <div class="input-row-2 align-end">
+              <div class="field-group">
+                <span class="field-label">Gold Purity</span>
+                <div class="chip-group chip-group-3" id="purityChipGroup" role="group" aria-label="Gold purity options">
+                  <button type="button" class="chip-btn active" data-purity="24">24K</button>
+                  <button type="button" class="chip-btn" data-purity="22">22K</button>
+                  <button type="button" class="chip-btn" data-purity="18">18K</button>
+                </div>
+              </div>
+
+              <label class="field-group">
+                <span class="field-label">GST Percentage (%)</span>
+                <input type="number" id="calcGst" step="0.1" min="0" max="100" value="3" class="text-input" />
+              </label>
+            </div>
+
+            <div class="calc-actions">
+              <button type="button" class="btn-primary btn-full" id="calcSubmitBtn">
+                <span class="material-symbols-outlined icon-16">calculate</span>
+                <span>Calculate Gold Value</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-card panel-card-gold results-panel">
+            <div class="results-header">
+              <h3>Estimated Breakdown</h3>
+              <span class="badge-gold-pill" id="resSummaryTag">24K · 10g</span>
+            </div>
+
+            <div class="results-rows">
+              <div class="result-row">
+                <span class="text-muted">Gold Price per Gram (INR)</span>
+                <span class="text-strong" id="resPerGram">—</span>
+              </div>
+              <div class="result-row">
+                <span class="text-muted">Selected Quantity &amp; Purity</span>
+                <span class="text-strong" id="resQtyPurity">10g · 24K</span>
+              </div>
+              <div class="result-row">
+                <span class="text-muted">Gold Base Value</span>
+                <span class="text-strong" id="resBaseValue">—</span>
+              </div>
+              <div class="result-row">
+                <span class="text-muted" id="resGstLabel">GST Amount (3%)</span>
+                <span class="text-gold-light-strong" id="resGstAmount">—</span>
+              </div>
+            </div>
+
+            <div class="results-total">
+              <span class="strip-label">TOTAL ESTIMATED PURCHASE VALUE</span>
+              <div class="results-total-value" id="resTotalValue">—</div>
+              <p class="results-disclaimer">
+                Prices are estimates based on available market data and may differ from actual seller prices, making charges, or platform spreads.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Gold Price History & Trend Analysis -->
+    <section class="section-surface" id="price-history">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <h2 class="section-title">Gold Price History &amp; Trend Analysis</h2>
+            <p class="section-subtitle">Inspect historical INR gold rate movements across timeframes to evaluate market momentum.</p>
+          </div>
+          <div class="tablist" id="chartTimeframes" role="tablist" aria-label="Historical price timeframes">
+            <button type="button" role="tab" class="tab-btn" data-range="1D" aria-selected="false">1D</button>
+            <button type="button" role="tab" class="tab-btn" data-range="1W" aria-selected="false">1W</button>
+            <button type="button" role="tab" class="tab-btn active" data-range="1M" aria-selected="true">1M</button>
+            <button type="button" role="tab" class="tab-btn" data-range="3M" aria-selected="false">3M</button>
+            <button type="button" role="tab" class="tab-btn" data-range="6M" aria-selected="false">6M</button>
+            <button type="button" role="tab" class="tab-btn" data-range="1Y" aria-selected="false">1Y</button>
+            <button type="button" role="tab" class="tab-btn" data-range="ALL" aria-selected="false">ALL</button>
+          </div>
+        </div>
+
+        <div class="panel-card chart-card">
+          <div class="chart-top-bar">
+            <div class="chart-title-wrap">
+              <h3>24K Gold Price Trend (INR / 10g)</h3>
+              <span class="tag-pill mono-muted" id="chartSourceTag">Loading historical data…</span>
+            </div>
+            <span class="mono-gold-light" id="chartStatusReadout">—</span>
+          </div>
+
+          <div class="chart-canvas-wrap">
+            <canvas id="goldHistoryChart" aria-label="Historical gold price line chart in INR"></canvas>
+            <div class="chart-empty-state" id="chartEmptyState" hidden>
+              <span class="material-symbols-outlined">show_chart</span>
+              <p id="chartEmptyMsg">Historical data unavailable for this timeframe.</p>
+            </div>
+          </div>
+
+          <div class="period-metrics-grid">
+            <div class="mini-metric">
+              <span class="strip-label">PERIOD HIGH</span>
+              <span class="mini-metric-val" id="histHigh">—</span>
+            </div>
+            <div class="mini-metric">
+              <span class="strip-label">PERIOD LOW</span>
+              <span class="mini-metric-val" id="histLow">—</span>
+            </div>
+            <div class="mini-metric">
+              <span class="strip-label">AVERAGE PRICE</span>
+              <span class="mini-metric-val" id="histAvg">—</span>
+            </div>
+            <div class="mini-metric">
+              <span class="strip-label">PERIOD CHANGE</span>
+              <span class="mini-metric-val" id="histChange">—</span>
+            </div>
+          </div>
+
+          <div class="trend-summary-bar">
+            <div class="trend-summary-left">
+              <span class="material-symbols-outlined trend-icon">monitoring</span>
+              <div>
+                <h3>Market Trend Summary</h3>
+                <p class="text-xs-muted" id="trendSummaryNote">Calculated from available historical snapshots.</p>
+              </div>
+            </div>
+            <div class="trend-summary-stats">
+              <div class="trend-stat">
+                <span class="strip-label">MOMENTUM</span>
+                <span class="trend-stat-val" id="trendMomentum">—</span>
+              </div>
+              <div class="trend-stat">
+                <span class="strip-label">VS. PERIOD AVG</span>
+                <span class="trend-stat-val" id="trendVsAvg">—</span>
+              </div>
+              <div class="trend-stat">
+                <span class="strip-label">DATA QUALITY</span>
+                <span class="trend-stat-val text-gold-light" id="trendQuality">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Hybrid AI Smart Buying Recommendation -->
+    <section class="section-dark" id="ai-insights">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <h2 class="section-title">Let Smart Analysis Guide Your Next Move.</h2>
+            <p class="section-subtitle">
+              Understand gold market conditions through historical price patterns, market indicators, and rule-based analysis designed for future AI model integration.
+            </p>
+          </div>
+          <div class="live-pill">
+            <span class="mono-muted" id="aiTimestamp">Analysis pending data…</span>
+          </div>
+        </div>
+
+        <div class="ai-active-banner" id="aiActiveBanner">
+          <div class="ai-active-left">
+            <span class="strip-label">CURRENT ENGINE SIGNAL</span>
+            <h3 id="aiActiveLabel">Awaiting Live &amp; Historical Data</h3>
+            <p id="aiActiveExplanation" class="text-muted">Recommendations are only generated when valid current and historical data are available. Market analysis does not guarantee profits or predict future prices.</p>
+          </div>
+          <div class="ai-active-meta">
+            <span class="tag-pill mono-gold" id="aiConfidenceBadge">Confidence: —</span>
+            <span class="tag-pill mono-muted" id="aiIndicatorsSummary">Indicators: —</span>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="rec-card rec-card-buy" id="recCardBuy">
+            <header class="rec-header">
+              <div>
+                <span class="rec-kicker text-success">FAVOURABLE ZONE</span>
+                <h3 class="rec-title">Buying Opportunity</h3>
+              </div>
+              <div class="rec-icon-circle bg-success">
+                <span class="material-symbols-outlined text-success">trending_down</span>
+              </div>
+            </header>
+            <p class="rec-body" id="recBuyDesc">
+              Triggered when the current gold price trades below the historical period average with supportive momentum, making staggered accumulation comparatively favourable.
+            </p>
+            <footer class="card-footer">
+              <span class="rec-status-tag" id="recBuyStatus">Standby</span>
+              <a href="#calculator" class="rec-link">Estimate Cost →</a>
+            </footer>
+          </article>
+
+          <article class="rec-card rec-card-wait" id="recCardWait">
+            <header class="rec-header">
+              <div>
+                <span class="rec-kicker text-gold-light">NEUTRAL ZONE</span>
+                <h3 class="rec-title">Wait and Watch</h3>
+              </div>
+              <div class="rec-icon-circle bg-gold-dark">
+                <span class="material-symbols-outlined text-gold-light">balance</span>
+              </div>
+            </header>
+            <p class="rec-body" id="recWaitDesc">
+              Triggered when spot prices trade near the historical mean with neutral momentum. Systematic small-ticket purchases or patience can help manage short-term swings.
+            </p>
+            <footer class="card-footer">
+              <span class="rec-status-tag" id="recWaitStatus">Standby</span>
+              <a href="#price-history" class="rec-link">View Chart →</a>
+            </footer>
+          </article>
+
+          <article class="rec-card rec-card-high" id="recCardHigh">
+            <header class="rec-header">
+              <div>
+                <span class="rec-kicker text-error">CAUTION ZONE</span>
+                <h3 class="rec-title">High Price Alert</h3>
+              </div>
+              <div class="rec-icon-circle bg-error">
+                <span class="material-symbols-outlined text-error">priority_high</span>
+              </div>
+            </header>
+            <p class="rec-body" id="recHighDesc">
+              Triggered when the current price sits significantly above the historical reference average or near period highs. Consider setting a dip alert before lump-sum buying.
+            </p>
+            <footer class="card-footer">
+              <span class="rec-status-tag" id="recHighStatus">Standby</span>
+              <a href="#alerts" class="rec-link">Set Dip Alert →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Price Alerts & Target Notification Section -->
+    <section class="section-surface" id="alerts">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <h2 class="section-title">Price Alerts &amp; Notifications</h2>
+            <p class="section-subtitle">Set custom high or low gold price targets. Browser-based alerts are saved locally and require this tab to remain open to trigger.</p>
+          </div>
+          <div class="badge-status">
+            <span class="status-dot"></span>
+            <span>LOCAL BROWSER MONITORING</span>
+          </div>
+        </div>
+
+        <div class="alerts-grid">
+          <form class="panel-card panel-card-gold alert-form" id="alertForm" novalidate>
+            <div class="alert-form-header">
+              <div>
+                <h3 id="alertFormTitle">Create Target Alert</h3>
+                <p class="text-xs-muted">Stored in your browser via LocalStorage</p>
+              </div>
+              <span class="material-symbols-outlined card-icon">notifications_active</span>
+            </div>
+
+            <input type="hidden" id="alertEditId" value="" />
+
+            <div class="input-row-2">
+              <div class="field-group">
+                <span class="strip-label">MARKET</span>
+                <div class="chip-group chip-group-3" id="alertMarketGroup">
+                  <button type="button" class="chip-btn chip-sm active" data-market="24K">24K/g</button>
+                  <button type="button" class="chip-btn chip-sm" data-market="22K">22K/g</button>
+                  <button type="button" class="chip-btn chip-sm" data-market="XAU">XAU</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="strip-label">CONDITION</span>
+                <div class="chip-group chip-group-2" id="alertConditionGroup">
+                  <button type="button" class="chip-btn chip-sm active" data-condition="below">Low (≤)</button>
+                  <button type="button" class="chip-btn chip-sm" data-condition="above">High (≥)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-between">
+                <label for="alertTargetPrice" class="field-label">Target Price</label>
+                <div class="offset-chips" id="alertOffsetChips">
+                  <button type="button" class="offset-btn" data-offset="-2">-2%</button>
+                  <button type="button" class="offset-btn" data-offset="-1">-1%</button>
+                  <button type="button" class="offset-btn" data-offset="1">+1%</button>
+                </div>
+              </div>
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined input-icon" id="alertCurrencyIcon">currency_rupee</span>
+                <input type="number" id="alertTargetPrice" step="0.01" min="0.01" placeholder="Enter target price" required />
+              </div>
+              <span class="field-error" id="alertPriceError"></span>
+            </div>
+
+            <div class="input-row-2 align-end">
+              <div class="field-group">
+                <span class="strip-label">NOTIFY VIA</span>
+                <div class="channel-checks">
+                  <label class="check-pill">
+                    <input type="checkbox" id="alertChanWeb" checked />
+                    <span>Web</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" id="alertChanSound" checked />
+                    <span>Sound</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="field-group">
+                <span class="strip-label">LABEL (OPTIONAL)</span>
+                <input type="text" id="alertLabel" maxlength="40" placeholder="e.g. 10g Dip Buy" class="text-input" />
+              </label>
+            </div>
+
+            <div class="alert-form-actions">
+              <button type="submit" class="btn-primary btn-full" id="alertSubmitBtn">
+                <span class="material-symbols-outlined icon-16">add_alert</span>
+                <span id="alertSubmitText">Save Price Alert</span>
+              </button>
+              <button type="button" class="btn-secondary btn-full" id="alertCancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+            <p class="form-feedback" id="alertFormFeedback" role="status"></p>
+          </form>
+
+          <div class="panel-card alerts-list-panel">
+            <div class="alerts-panel-header">
+              <div class="tablist" id="alertViewTabs" role="tablist" aria-label="Alert views">
+                <button type="button" role="tab" class="tab-btn active" data-view="active" aria-selected="true">
+                  Active (<span id="activeAlertCount">0</span>)
+                </button>
+                <button type="button" role="tab" class="tab-btn" data-view="achieved" aria-selected="false">
+                  Achieved (<span id="achievedAlertCount">0</span>)
+                </button>
+              </div>
+
+              <button type="button" class="btn-secondary btn-xs" id="enableNotifBtn">
+                <span class="material-symbols-outlined icon-16">notifications</span>
+                <span id="enableNotifText">Enable Browser Alerts</span>
+              </button>
+            </div>
+
+            <div class="alerts-list" id="alertsListContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: About & FAQs -->
+    <section class="section-dark" id="faqs">
+      <div class="container about-faq-grid">
+        <div class="about-col">
+          <h2 class="section-title-md">About VALUE GOLD</h2>
+          <p class="body-muted">
+            VALUE GOLD combines international XAU/USD spot tracking, USD/INR currency conversion, Indian tax calculation, and historical trend analytics into one transparent fintech workspace.
+          </p>
+          <p class="body-muted">
+            Designed for digital gold and bullion buyers in India, the platform translates global macroeconomic shifts into clear, actionable rupee pricing before you commit to a purchase.
+          </p>
+        </div>
+
+        <div class="faq-col">
+          <h2 class="section-title-md">Frequently Asked Questions</h2>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>How is the Indian 24K gold price calculated?</span>
+                <span class="material-symbols-outlined faq-chevron">expand_more</span>
+              </button>
+              <div class="faq-content">
+                <p>
+                  We convert the international XAU/USD troy ounce spot price (31.1034768 grams) into Indian Rupees using the live USD/INR exchange rate, adjust for purity (24K, 22K, or 18K), and add applicable 3% GST in the calculator.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Why does the estimate differ slightly from jeweller or app prices?</span>
+                <span class="material-symbols-outlined faq-chevron">expand_more</span>
+              </button>
+              <div class="faq-content">
+                <p>
+                  Spot estimates reflect international bullion parity plus GST. Retail jewellers and digital gold platforms additionally include import duties, bullion bank premiums, making charges, and buy/sell spreads.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How do browser-based price alerts work?</span>
+                <span class="material-symbols-outlined faq-chevron">expand_more</span>
+              </button>
+              <div class="faq-content">
+                <p>
+                  Your target alerts are saved securely in your browser's LocalStorage and checked automatically on every live price refresh. Because they run locally without a paid push server, keep the website tab open to receive real-time notifications.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Lead Inquiry & User Feedback -->
+    <section class="section-surface" id="inquiry">
+      <div class="container inquiry-grid">
+        <form class="panel-card lead-form" id="leadForm" novalidate>
+          <div class="alert-form-header">
+            <div>
+              <h3>Request Gold Buying Assistance</h3>
+              <p class="text-xs-muted">Validated locally in your browser (no external server configured).</p>
+            </div>
+            <span class="material-symbols-outlined card-icon">support_agent</span>
+          </div>
+
+          <div class="input-row-2">
+            <label class="field-group">
+              <span class="field-label">Full Name *</span>
+              <input type="text" id="leadName" class="text-input" placeholder="Your full name" required />
+              <span class="field-error" id="leadNameError"></span>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Email Address *</span>
+              <input type="email" id="leadEmail" class="text-input" placeholder="you@example.com" required />
+              <span class="field-error" id="leadEmailError"></span>
+            </label>
+          </div>
+
+          <div class="input-row-2">
+            <label class="field-group">
+              <span class="field-label">Mobile Number *</span>
+              <input type="tel" id="leadPhone" class="text-input" placeholder="10-digit mobile number" required />
+              <span class="field-error" id="leadPhoneError"></span>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Preferred Gold Quantity *</span>
+              <select id="leadQty" class="text-input" required>
+                <option value="">Select quantity</option>
+                <option value="1g">1 gram</option>
+                <option value="8g">8 grams</option>
+                <option value="10g">10 grams</option>
+                <option value="100g">100 grams</option>
+                <option value="Custom">Custom quantity</option>
+              </select>
+              <span class="field-error" id="leadQtyError"></span>
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span class="field-label">Interest *</span>
+            <select id="leadInterest" class="text-input" required>
+              <option value="">Select interest</option>
+              <option value="Digital Gold">Digital Gold Accumulation</option>
+              <option value="Bullion Coins/Bars">24K Bullion Coins / Bars</option>
+              <option value="Jewellery Planning">Jewellery Purchase Planning</option>
+              <option value="Price Tracking">Long-Term Price Tracking</option>
+            </select>
+            <span class="field-error" id="leadInterestError"></span>
+          </label>
+
+          <button type="submit" class="btn-primary btn-full" id="leadSubmitBtn">Submit Inquiry</button>
+          <p class="form-feedback" id="leadFormFeedback" role="status"></p>
+        </form>
+
+        <div class="panel-card feedback-panel">
+          <div class="alert-form-header">
+            <div>
+              <h3>Reviews &amp; Feedback</h3>
+              <p class="text-xs-muted">Share your experience. Only genuine submitted feedback is displayed.</p>
+            </div>
+            <span class="material-symbols-outlined card-icon">reviews</span>
+          </div>
+
+          <form id="feedbackForm" class="feedback-form" novalidate>
+            <div class="input-row-2">
+              <label class="field-group">
+                <span class="field-label">Name *</span>
+                <input type="text" id="fbName" class="text-input" placeholder="Your name" required />
+                <span class="field-error" id="fbNameError"></span>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">Email *</span>
+                <input type="email" id="fbEmail" class="text-input" placeholder="you@example.com" required />
+                <span class="field-error" id="fbEmailError"></span>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Star Rating *</span>
+              <div class="star-rating" id="starRating" role="radiogroup" aria-label="Star rating">
+                <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
+              </div>
+              <span class="field-error" id="fbRatingError"></span>
+            </div>
+
+            <label class="field-group">
+              <span class="field-label">Feedback Message *</span>
+              <textarea id="fbMessage" rows="3" class="text-input" placeholder="Write your feedback…" required></textarea>
+              <span class="field-error" id="fbMessageError"></span>
+            </label>
+
+            <button type="submit" class="btn-secondary btn-full">Post Feedback</button>
+            <p class="form-feedback" id="fbFormFeedback" role="status"></p>
+          </form>
+
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-icon brand-icon-sm" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15.5L6.5 8.5H17.5L20 15.5H4Z" fill="#241A00" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">VALUE GOLD</div>
+          <div class="text-xs-muted">Real-Time Gold Price Analysis &amp; Smart Buying Recommendations</div>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Market data and smart insights are provided for informational purposes only and do not constitute financial advice or profit guarantees.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/clock.js" defer></script>
+  <script src="js/currency.js" defer></script>
+  <script src="js/gold-api.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+  <script src="js/gold-chart.js" defer></script>
+  <script src="js/recommendation.js" defer></script>
+  <script src="js/alerts.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

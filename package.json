@@ -1,0 +1,13 @@
+{
+  "name": "value-gold",
+  "version": "1.0.0",
+  "description": "VALUE GOLD – Real-Time Gold Price Analysis and Smart Buying Recommendation System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
